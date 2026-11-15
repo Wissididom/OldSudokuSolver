@@ -10,12 +10,10 @@ public class SudokuGUI implements ActionListener {
     JLabel[] labelGridRow = new JLabel[10];
     JLabel[] labelGridColumn = new JLabel[10];
     JTextField[][] numberGridText = new JTextField [9][9];
-    //Festlegung des Aussehen im System-Standard
-    final static String LOOKANDFEEL = "System";
     
     public SudokuGUI() {
         //Erzeugung des Haupt-Containers
-        JFrame mainFrame = new JFrame("Sudoku-Solver");
+        mainFrame = new JFrame("Sudoku-Solver");
         mainFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         //Ausrichten des erzeugten Fenster (wird durch Windows gemanagt)
         mainFrame.setLocationByPlatform(true);

@@ -1,37 +1,46 @@
 package sudokusolver;
 
+import java.util.HashSet;
+import java.util.Set;
+
 public class SudokuSubArea {
+    private final SudokuField[] subAreaFields;
+    private final SubAreaType subAreaType;
     
-    /*
-     * Projekt: Sudoku-Solver
-     * Klasse: SudokuSubArea
-     * 
-     * Letzte Änderung: 2005-12-12
-     * 
-     * Variablen:
-     * - subAreaSolved
-     * - public subAreaFields
-     * 
-     * Konstruktoren:
-     * - SudokuSubArea()
-     * 
-     * Methoden:
-     * - public removePossibleValues(int value)
-     */
-    
-    private boolean subAreaSolved;
-    public SudokuField[] subAreaFields;
-    
-    SudokuSubArea() {
-        subAreaSolved = true;
+    public SudokuSubArea(SubAreaType type) {
         subAreaFields = new SudokuField[9];
+        subAreaType = type;
     }
     
-    public void removePossibleValues(int value) {
-        for (int i = 0; i < 9; i++) {
-            if (subAreaFields[i].showSolved() == false) {
-                subAreaFields[i].removePossibleValue(value);
-            }
+    public SubAreaType getSubAreaType() {
+        return this.subAreaType;
+    }
+    
+    public SudokuField[] getSubAreaFields() {
+        return this.subAreaFields;
+    }
+    
+    public int[] getPossibleValues() {
+        Set<Integer> possibleValues = new HashSet<>();
+        for (int i = 1; i < 10; i++) {
+            possibleValues.add(i);
         }
+        for (SudokuField field : subAreaFields) {
+            if (field.isSolved()) possibleValues.remove(field.getValue());
+        }
+        int[] result = new int[possibleValues.size()];
+        int i = 0;
+        for (Integer possibleValue : possibleValues) {
+            result[i++] = possibleValue;
+        }
+        return result;
+    }
+    
+    public boolean isSolved() {
+        int solvedCount = 0;
+        for (SudokuField field : subAreaFields) {
+            if (field.isSolved()) solvedCount++;
+        }
+        return solvedCount == 9;
     }
 }
